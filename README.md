@@ -152,12 +152,6 @@ poetry add --group dev <package-name>
 This project uses [pre-commit](https://pre-commit.com/) to automatically check code quality before you commit.
 
 ### Install pre-commit hooks:
-
-```bash
-poetry install
-```
-
-### Install pre-commit hooks:
 ```bash
 poetry run pre-commit install
 ```
