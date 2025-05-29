@@ -1,4 +1,5 @@
-# ai-app-scaffolding: Template for future FastAPI projects with AI
+# ai-app-scaffolding
+Template for future FastAPI projects with AI
 
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](...) [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Python Version](https://img.shields.io/badge/python-3.9+-blue.svg)](...)
 
