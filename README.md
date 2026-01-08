@@ -1,12 +1,12 @@
-# ai-app-scaffolding
-Template for future FastAPI projects with AI
+# overlay-ocr-engine
+Processes an image from bytes, performs OCR using PaddleOCR, and returns structured OCR data including cleaned text and bounding boxes.
 
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](...) [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Python Version](https://img.shields.io/badge/python-3.9+-blue.svg)](...)
 
 ## 🗂️ Project Structure
 
 ```
-ai-app-scaffolding
+overlay-ocr-engine
 ├── assets/                     # Container for assets
 ├── src/                        # Main application code
 │   ├── api/                    # API Layer: Routers & Endpoints
