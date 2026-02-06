@@ -5,7 +5,7 @@ import numpy as np
 from paddleocr import PaddleOCR  # type: ignore
 from PIL import Image
 
-from src.models.ocr import BBox, OCRBox, OCRResponse
+from src.models.ocr import BBox, OCRBox, OCRProductResponse, OCRResponse
 
 
 class OCRService:
@@ -67,6 +67,35 @@ class OCRService:
                     boxes.append(OCRBox(text=cleaned_text, confidence=conf, bbox=bbox))
 
         return OCRResponse(imageWidth=w, imageHeight=h, boxes=boxes)
+
+    def process_product_image(self, file_content: bytes) -> OCRProductResponse:
+        """
+        Processes an image from bytes, performs OCR using PaddleOCR,
+        and returns clean text.
+        """
+
+        # Read image
+        img = Image.open(io.BytesIO(file_content)).convert("RGB")
+        w, h = img.size
+        np_img = np.array(img)
+
+        # PaddleOCR inference
+        # result format: [ [ (poly, (text, conf)), ... ] ]
+        result = self.ocr.ocr(np_img)
+
+        processed_text = ""
+        if result and len(result) > 0 and result[0] is not None:
+            for item in result[0]:
+                if not item:
+                    continue
+                text = item[1][0]
+
+                if text and text.strip():
+                    print("Texts: ", text)
+                    cleaned_text = self.clean_text(text)
+                    processed_text += cleaned_text + " "
+
+        return OCRProductResponse(text=processed_text)
 
 
 # Global instance

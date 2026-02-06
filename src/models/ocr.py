@@ -20,3 +20,7 @@ class OCRResponse(BaseModel):
     imageWidth: int
     imageHeight: int
     boxes: List[OCRBox]
+
+
+class OCRProductResponse(BaseModel):
+    text: str
